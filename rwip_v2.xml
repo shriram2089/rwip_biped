@@ -1,0 +1,65 @@
+<mujoco model="optimized_reaction_wheel_biped">
+  <compiler angle="degree" coordinate="local" inertiafromgeom="false"/>
+  <option gravity="0 0 -9.81" timestep="0.002"/>
+
+  <asset>
+    <mesh name="lower_leg_mesh" file="lower_leg.stl" scale="16.667 16.667 16.667"/>
+    <mesh name="upper_leg_mesh" file="upper_leg.stl" scale="10 10 10"/> <mesh name="wheel_mesh"     file="wheel.stl"     scale="16.667 16.667 16.667"/>
+
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .2 .3" rgb2=".2 .3 .4"/>
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true" reflectance=".2"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="5 5 .1" material="grid" friction="1 0.005 0.0001"/>
+
+    <body name="lower_leg" pos="0 0 0.05" euler="0 0 0">
+      
+      <inertial pos="0 0 0.25" mass="0.5" diaginertia="0.01 0.01 0.001"/>
+
+      <joint name="ankle_joint" type="hinge" pos="0 0 0" axis="0 1 0" 
+             damping="0.01" frictionloss="0" armature="0.005"/>
+      
+      <geom type="mesh" mesh="lower_leg_mesh" pos="0 0 0" rgba="0.2 0.6 0.8 1" 
+            contype="1" conaffinity="1" group="1"/>
+      
+      <site name="ankle_site" pos="0 0 0" size="0.02" rgba="1 0 0 1"/>
+
+      <body name="upper_leg" pos="0 0 0.5">
+        
+        <inertial pos="0 0 0.25" mass="0.5" diaginertia="0.01 0.01 0.001"/>
+
+        <joint name="knee_joint" type="hinge" pos="0 0 0" axis="0 1 0" 
+               damping="0.5" frictionloss="0.1" armature="0.01" range="-150 0" limited="true"/>
+        
+        <geom type="mesh" mesh="upper_leg_mesh" pos="0 0 0" rgba="1 0.5 0.1 1" 
+              contype="1" conaffinity="1" group="1"/>
+
+        <site name="knee_site" pos="0 0 0" size="0.02" rgba="0 1 0 1"/>
+
+        <body name="wheel" pos="0 0 0.5">
+          
+          <inertial pos="0 0 0" mass="4" diaginertia="0.04 0.08 0.04"/>
+
+          <joint name="wheel_joint" type="hinge" pos="0 0 0" axis="0 1 0" 
+                 damping="0.001" frictionloss="0.001"/>
+
+          <geom type="mesh" mesh="wheel_mesh" pos="0 0 0" rgba="0.2 0.2 0.2 1" 
+                contype="1" conaffinity="1" group="1"/>
+          
+          <site name="wheel_site" pos="0.25 0 0" size="0.02" rgba="0 1 0 1"/>
+
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  
+<actuator>
+    <motor name="knee_actuator" joint="knee_joint" gear="200" ctrllimited="true" ctrlrange="-1 1"/>
+
+    <motor name="wheel_actuator" joint="wheel_joint" gear="150" ctrllimited="true" ctrlrange="-1 1"/>
+</actuator>
+
+</mujoco>

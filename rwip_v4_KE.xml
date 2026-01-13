@@ -1,0 +1,74 @@
+<mujoco model="reaction_wheel_biped_knife_edge">
+  <compiler angle="degree" coordinate="local" inertiafromgeom="false"/>
+  <option gravity="0 0 -9.81" timestep="0.0005"/>
+
+  <asset>
+    <mesh name="lower_leg_mesh" file="lower_leg.stl" scale="16.667 16.667 16.667"/>
+    <mesh name="upper_leg_mesh" file="upper_leg.stl" scale="10 10 10"/> 
+    <mesh name="wheel_mesh"     file="wheel.stl"     scale="16.667 16.667 16.667"/>
+
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1=".1 .2 .3" rgb2=".2 .3 .4"/>
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true" reflectance=".2"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="5 5 .1" material="grid" friction="1 0.005 0.0001"/>
+
+    <body name="torso" pos="0 0 1.2">
+      <freejoint name="root"/>
+      <inertial pos="0 0 0.2" mass="10" diaginertia="0.5 0.1 0.5"/>
+      
+      <geom name="hip_geom" type="capsule" fromto="0 -0.15 0 0 0.15 0" size="0.04" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="1"/>
+      <geom name="torso_geom" type="box" size="0.10 0.14 0.25" pos="0 0 0.25" rgba="0.8 0.8 0.8 1" contype="1" conaffinity="1"/>
+      <geom name="head_geom" type="sphere" size="0.15" pos="0 0 0.65" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="1"/>
+
+      <body name="upper_leg_L" pos="0 0.15 0">
+        <joint name="hip_L" type="hinge" axis="0 1 0" range="-90 90" damping="0.5" frictionloss="0.1" armature="0.01"/>
+        <inertial pos="0 0 -0.25" mass="0.5" diaginertia="0.01 0.01 0.001"/>
+        <geom type="mesh" mesh="upper_leg_mesh" pos="0 0 -0.5" rgba="1 0.5 0.1 1" contype="1" conaffinity="1" group="1"/>
+        
+        <body name="wheel_L" pos="0 0.04 0">
+          <inertial pos="0 0 0" mass="4" diaginertia="0.04 0.08 0.04"/>
+          <joint name="wheel_joint_L" type="hinge" axis="0 1 0" damping="0.001" frictionloss="0.001"/>
+          <geom type="mesh" mesh="wheel_mesh" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="1" group="1"/>
+        </body>
+
+        <body name="lower_leg_L" pos="0 0 -0.5">
+          <inertial pos="0 0 -0.25" mass="0.5" diaginertia="0.01 0.01 0.001"/>
+          <joint name="knee_L" type="hinge" axis="0 1 0" damping="0.5" frictionloss="0.1" armature="0.01" range="-150 0"/>
+          <geom type="mesh" mesh="lower_leg_mesh" pos="0 0 -0.5" rgba="0.2 0.6 0.8 1" contype="1" conaffinity="1" group="1"/>
+          <geom name="foot_knife_L" type="cylinder" size="0.01 0.05" pos="0 0 -0.5" euler="90 0 0" rgba="0.9 0.1 0.1 1" friction="1.5 0.01 0.001"/> 
+        </body>
+      </body> <body name="upper_leg_R" pos="0 -0.15 0">
+        <joint name="hip_R" type="hinge" axis="0 1 0" range="-90 90" damping="0.5" frictionloss="0.1" armature="0.01"/>
+        <inertial pos="0 0 -0.25" mass="0.5" diaginertia="0.01 0.01 0.001"/>
+        <geom type="mesh" mesh="upper_leg_mesh" pos="0 0 -0.5" rgba="1 0.5 0.1 1" contype="1" conaffinity="1" group="1"/>
+
+        <body name="wheel_R" pos="0 -0.04 0">
+          <inertial pos="0 0 0" mass="4" diaginertia="0.04 0.08 0.04"/>
+          <joint name="wheel_joint_R" type="hinge" axis="0 1 0" damping="0.001" frictionloss="0.001"/>
+          <geom type="mesh" mesh="wheel_mesh" rgba="0.2 0.2 0.2 1" contype="1" conaffinity="1" group="1"/>
+        </body>
+
+        <body name="lower_leg_R" pos="0 0 -0.5">
+          <inertial pos="0 0 -0.25" mass="0.5" diaginertia="0.01 0.01 0.001"/>
+          <joint name="knee_R" type="hinge" axis="0 1 0" damping="0.5" frictionloss="0.1" armature="0.01" range="-150 0"/>
+          <geom type="mesh" mesh="lower_leg_mesh" pos="0 0 -0.5" rgba="0.2 0.6 0.8 1" contype="1" conaffinity="1" group="1"/>
+          <geom name="foot_knife_R" type="cylinder" size="0.01 0.05" pos="0 0 -0.5" euler="90 0 0" rgba="0.9 0.1 0.1 1" friction="1.5 0.01 0.001"/>
+        </body>
+      </body>
+
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="hip_motor_L"   joint="hip_L"         gear="200" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="knee_motor_L"  joint="knee_L"        gear="200" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="wheel_motor_L" joint="wheel_joint_L" gear="150" ctrllimited="true" ctrlrange="-1 1"/>
+
+    <motor name="hip_motor_R"   joint="hip_R"         gear="200" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="knee_motor_R"  joint="knee_R"        gear="200" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor name="wheel_motor_R" joint="wheel_joint_R" gear="150" ctrllimited="true" ctrlrange="-1 1"/>
+  </actuator>
+</mujoco>

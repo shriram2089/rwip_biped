@@ -1,0 +1,36 @@
+<mujoco model="rwip_knife_edge_fixed">
+  <option integrator="RK4" timestep="0.002" gravity="0 0 -9.81"/>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="2 2 0.1" rgba=".9 .9 .9 1"/>
+    <light pos="0 0 3" dir="0 0 -1"/>
+
+    <body name="lower_leg" pos="0 0 0">
+      
+      <joint name="ankle_pivot" type="hinge" axis="0 1 0" pos="0 0 0" damping="0.05"/>
+      
+      <geom name="knife_foot" type="box" pos="0 0 0.01" size="0.005 0.05 0.01" rgba="0.3 0.3 0.3 1" mass="0.1"/>
+      
+      <geom name="lower_shaft" type="capsule" fromto="0 0 0.02 0 0 0.5" size="0.04" rgba="0.2 0.2 0.8 1" mass="0.9"/>
+
+      <body name="upper_leg" pos="0 0 0.5">
+        
+        <joint name="knee" type="hinge" axis="0 1 0" pos="0 0 0" damping="0.05"/>
+        <geom name="upper_shaft" type="capsule" fromto="0 0 0 0 0 0.5" size="0.04" rgba="0.8 0.2 0.2 1" mass="1.0"/>
+
+        <body name="reaction_wheel" pos="0 0 0.5">
+          
+          <joint name="wheel_joint" type="hinge" axis="0 1 0" damping="0.01"/>
+          
+          <geom name="flywheel" type="cylinder" size="0.15 0.05" rgba="0.1 0.8 0.1 1" euler="90 0 0" mass="3.0"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+<actuator>
+    <motor name="rw_torque" joint="wheel_joint" gear="1" ctrlrange="-100 100"/>
+    <motor name="knee_torque" joint="knee" gear="1" ctrlrange="-100 100"/>
+  </actuator>
+
+</mujoco>
