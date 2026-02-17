@@ -21,6 +21,11 @@ XML_PATH = "rwip_v4_KE_turn_hw.xml"
 
 XML_PATH = "rwip_v4_KE_OC_2.xml"
 
+XML_PATH = "rwip_v2.xml"
+XML_PATH = "rwip_v3.xml"
+
+
+
 
 
 def main():
