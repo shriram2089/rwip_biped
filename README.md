@@ -1,9 +1,6 @@
 # Reaction-Wheel Biped for Uneven Terrain Navigation
 
-**Underactuated Robotics | Model Predictive Control | Centroidal Dynamics | MuJoCo**
 
-**January – March 2026**  
-ASPIRE Lab, IIT Hyderabad
 
 <p align="center">
   <img src="./pics/Screenshot from 2025-12-30 03-57-31.png" width="85%" />
