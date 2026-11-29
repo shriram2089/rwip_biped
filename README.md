@@ -215,12 +215,7 @@ The repository contains multiple robot models and controller implementations for
 
 ---
 
-## Research Context
 
-This project was conducted as part of undergraduate research on the dynamics and control of legged robotic systems at the ASPIRE Lab, Indian Institute of Technology Hyderabad.
-
-**Author:** Shriram Hari  
-**Advisor:** Prof. R. Prasanth Kumar
 
 ---
 
